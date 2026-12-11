@@ -7,6 +7,13 @@ const render = require('./lib/render');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const SITE = 'https://puneetsrivastava.com';
+// One address for search engines: send www.puneetsrivastava.com to puneetsrivastava.com
+app.set('trust proxy', true);
+app.use((req, res, next) => {
+  if (req.hostname && req.hostname.startsWith('www.')) return res.redirect(301, SITE + req.originalUrl);
+  next();
+});
+
 const HOME_TEMPLATE = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
 
 // Kairos landing page retired (Nov 2026): send old links to the framework on the homepage
